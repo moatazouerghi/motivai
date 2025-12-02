@@ -12,23 +12,21 @@ class AIController extends Controller
         protected AIService $aiService
     ) {}
 
-    public function healthCheck()
+    public function health()
     {
-        // Simple endpoint de test pour l'API IA
         return response()->json([
-            'status' => 'ok',
+            'status'  => 'ok',
             'service' => 'motivai-ai',
         ]);
     }
 
     public function test()
-{
-    $result = $this->aiService->testSimple();
+    {
+        $result = $this->aiService->testSimple();
 
-    return response()->json([
-        'status' => 'ok',
-        'message' => $result
-    ]);
-}
-
+        return response()->json([
+            'status'  => 'ok',
+            'message' => $result,
+        ]);
+    }
 }

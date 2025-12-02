@@ -8,7 +8,7 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        // Plus tard : on passera les vraies données
+        // Plus tard : stats, dernières lettres, etc.
         return view('dashboard');
     }
 }

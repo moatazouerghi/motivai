@@ -1,22 +1,20 @@
 <?php
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\AIController;
+use App\Http\Controllers\API\LetterController;
 
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "api" middleware group. Make something great!
-|
-*/
+Route::prefix('v1')->group(function () {
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+    // 🔹 Santé du service IA
+    Route::get('/ai/health', [AIController::class, 'health']);
+
+    // 🔹 Endpoint de test IA (OpenAI)
+    Route::get('/ai/test', [AIController::class, 'test']);
+
+    // 🔹 Lettres (CRUD minimal pour l’instant)
+    Route::get('/letters', [LetterController::class, 'index']);
+    Route::get('/letters/{id}', [LetterController::class, 'show']);
+    Route::post('/letters', [LetterController::class, 'store']);
+    Route::delete('/letters/{id}', [LetterController::class, 'destroy']);
 });
-Route::get('/ai/health', [AIController::class, 'healthCheck']);
-Route::get('/ai/test', [AIController::class, 'test']);

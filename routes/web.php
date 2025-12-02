@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Web\LandingController;
 use App\Http\Controllers\Web\DashboardController;
 
 /*
@@ -15,4 +16,7 @@ use App\Http\Controllers\Web\DashboardController;
 */
 
 
-Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+Route::get('/', [LandingController::class, 'index'])->name('landing');
+
+// plus tard tu ajouteras un middleware auth ici
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');

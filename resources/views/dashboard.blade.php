@@ -2,31 +2,36 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>MotivAI — Test Tailwind</title>
+    <title>MotivAI – Dashboard</title>
     @vite('resources/css/app.css')
 </head>
-<body class="bg-gray-100">
+<body class="bg-gray-50">
 
-    <section class="min-h-screen flex items-center justify-center">
-        <div class="text-center space-y-6 px-6">
-
-            <h1 class="text-4xl md:text-6xl font-bold text-gray-900">
-                Bienvenue sur <span class="text-blue-600">MotivAI</span>
-            </h1>
-
-            <p class="text-gray-600 text-lg max-w-xl mx-auto">
-                Ceci est une page de test pour vérifier le bon fonctionnement de
-                <span class="font-semibold text-gray-800">Tailwind CSS</span> dans votre projet Laravel.
-            </p>
-
-            <a
-                href="#"
-                class="inline-block px-6 py-3 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition">
-                Commencer
-            </a>
-
+<div class="min-h-screen flex flex-col">
+    <header class="border-b bg-white">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="font-bold text-xl text-gray-900">
+                MotivAI
+            </div>
+            <nav class="text-sm text-gray-600 space-x-4">
+                <a href="{{ route('landing') }}" class="hover:text-blue-600">Accueil</a>
+                <span class="text-gray-400">|</span>
+                <span class="text-gray-500">Dashboard (stub)</span>
+            </nav>
         </div>
-    </section>
+    </header>
+
+    <main class="flex-1">
+        <div class="max-w-5xl mx-auto px-4 py-10">
+            <h1 class="text-2xl font-semibold text-gray-900 mb-4">
+                Tableau de bord (Sprint 0)
+            </h1>
+            <p class="text-gray-600">
+                Ici, tu ajouteras plus tard : l’historique de lettres, les statistiques, les raccourcis de génération, etc.
+            </p>
+        </div>
+    </main>
+</div>
 
 </body>
 </html>
